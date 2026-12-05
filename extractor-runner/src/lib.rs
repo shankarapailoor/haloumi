@@ -6,7 +6,9 @@
 use std::{borrow::Cow, path::Path, process::exit};
 
 use clap::Parser;
+#[cfg(feature = "llzk-backend")]
 use haloumi_core::llzk::LlzkOutputFormat;
+#[cfg(feature = "llzk-backend")]
 use haloumi_driver::backends::llzk::{LlzkParams, llzk::prelude::LlzkContext};
 use haloumi_driver::backends::picus::PicusParamsBuilder;
 use haloumi_extractor::extractor::{Comments, Extractor, ExtractorCfg, InjectedIRPolicy};
@@ -19,7 +21,7 @@ use crate::{
     app_error::AppError,
     cli::Cli,
     ir::write_ir_output,
-    llzk::{LlzkConfig, write_llzk_output},
+    llzk::LlzkConfig,
     picus::{PicusConfig, write_picus_output},
 };
 
@@ -27,6 +29,7 @@ pub mod app_error;
 mod cli;
 mod constants;
 mod ir;
+#[cfg_attr(not(feature = "llzk-backend"), path = "llzk_stub.rs")]
 mod llzk;
 mod logging;
 mod picus;
@@ -251,6 +254,12 @@ impl ExtractorMain {
                     )
                     .map_err(AppError::picus(name))?
                 }
+                #[cfg(not(feature = "llzk-backend"))]
+                OutputFormat::Llzk => {
+                    let _ = llzk_config;
+                    return Err(Error::LlzkField(crate::llzk::FieldError::Unavailable));
+                }
+                #[cfg(feature = "llzk-backend")]
                 OutputFormat::Llzk => {
                     log::info!("Generating LLZK...");
                     let field_name = self
@@ -266,7 +275,7 @@ impl ExtractorMain {
                     } else {
                         LlzkOutputFormat::Bytecode
                     };
-                    write_llzk_output(
+                    crate::llzk::write_llzk_output(
                         llzk_config,
                         name,
                         output_base.join("llzk"),

@@ -15,10 +15,10 @@ keywords = {workspace = true}
 haloumi-ir-gen = { path = "../ir-gen/", version = "0.6.0" }
 haloumi-synthesis = { path = "../synthesis/", version = "0.6.0" }
 haloumi-core = { path = "../core/", version = "0.6.0" }
-haloumi-extractor = { path = "../extractor/", version = "0.6.0" }
+haloumi-extractor = { path = "../extractor/", version = "0.6.0", default-features = false, features = ["picus-backend"] }
 haloumi-extractor-core = { path = "../extractor-core/", version = "0.6.0" }
 # haloumi-integration = { path = "../integration/" }
-haloumi-driver = { path = "../driver/", version = "0.6.0" }
+haloumi-driver = { path = "../driver/", version = "0.6.0", default-features = false, features = ["picus-backend"] }
 ff.workspace = true
 thiserror.workspace = true
 log.workspace = true
@@ -31,3 +31,7 @@ anyhow = { version = "1" }
 [dev-dependencies]
 haloumi-integration = { path = "../integration/" }
 halo2curves.workspace = true
+
+[features]
+default = []
+llzk-backend = ["haloumi-extractor/llzk-backend", "haloumi-driver/llzk-backend"]
