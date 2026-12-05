@@ -14,7 +14,7 @@ keywords = {workspace = true}
 [dependencies]
 haloumi-ir-gen = { path = "../ir-gen/", version = "0.6.0" }
 haloumi-ir = { path = "../ir/", version = "0.6.0" }
-haloumi-driver = { path = "../driver/", version = "0.6.0" }
+haloumi-driver = { path = "../driver/", version = "0.6.0", default-features = false }
 haloumi-synthesis = { path = "../synthesis/", version = "0.6.0" }
 haloumi-core = { path = "../core/", version = "0.6.0" }
 haloumi-extractor-core = { path = "../extractor-core/", version = "0.6.0" }
@@ -47,5 +47,5 @@ llzk.workspace = true
 
 [features]
 default = ["llzk-backend", "picus-backend"]
-llzk-backend = []
-picus-backend = []
+llzk-backend = ["haloumi-driver/llzk-backend"]
+picus-backend = ["haloumi-driver/picus-backend"]
